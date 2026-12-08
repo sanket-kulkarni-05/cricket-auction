@@ -18,7 +18,15 @@ function getRedisConfig() {
 }
 
 function getPostgresUrl() {
-  return process.env.POSTGRES_URL || process.env.DATABASE_URL || '';
+  return (
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    process.env.STORAGE_DATABASE_URL ||
+    process.env.STORAGE_POSTGRES_URL ||
+    process.env.STORAGE_DATABASE_URL_UNPOOLED ||
+    process.env.STORAGE_POSTGRES_URL_NON_POOLING ||
+    ''
+  );
 }
 
 function hasMysqlConfig() {
