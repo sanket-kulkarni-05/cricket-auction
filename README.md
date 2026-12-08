@@ -1,1 +1,55 @@
-# cricket-auction
+# Cricket Auction Simulator
+
+A live IPL-style auction for an auctioneer and 2–3 teams. Create a room, share its code, retain up to six players per team, then run the auction with live bidding.
+
+## Features
+
+- Shared rooms with a host and up to three franchise teams.
+- Live auction state synchronized through lightweight polling.
+- Host controls for starting, stopping, selling, skipping, and deleting a room.
+- Team purses, player retention, bid validation, and automatic timer expiry.
+- PostgreSQL, Redis, and MySQL persistence options. Local development works in memory without a database.
+
+## Requirements
+
+- Node.js 20.19+ or 22.12+ (Vite 8 requirement)
+- npm 10+
+
+## Run locally
+
+```sh
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. The Vite development server proxies `/api` requests to the API at `http://localhost:5000`. Rooms are held in memory by default and are lost when the API restarts.
+
+To use durable storage locally, copy `backend/.env.example` to `backend/.env` and set one of:
+
+- `DATABASE_URL` or `POSTGRES_URL` for PostgreSQL
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for Redis REST
+- `MYSQL_URL`, or `DB_HOST`, `DB_USER`, and `DB_NAME` for MySQL
+
+The backend creates the required room table automatically for PostgreSQL and MySQL.
+
+## Deploy to Vercel
+
+Import this repository into Vercel with the repository root as the project root. The checked-in `vercel.json` builds the Vite app and routes `/api/*` requests to the Express function.
+
+Vercel functions do not share in-memory state across instances, so configure durable storage before using the deployed app. Add either a PostgreSQL connection variable (`DATABASE_URL` or `POSTGRES_URL`) or the Upstash Redis REST variables above in the Vercel project settings, then redeploy. Without a database, the app will report that storage is not configured instead of creating rooms that disappear between requests.
+
+## Auction rules
+
+- Teams start with a 100 crore purse.
+- Capped players have a 2 crore base price; uncapped players have a 0.2 crore base price.
+- Each team can retain up to six players from its own franchise before the auction.
+- A room supports two or three different IPL franchises.
+
+## Useful commands
+
+```sh
+npm run build        # production frontend build
+npm run format       # format project files with Prettier
+npm run format:check # check formatting
+npm start            # start the API
+```

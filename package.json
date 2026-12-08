@@ -1,0 +1,35 @@
+{
+  "name": "cricket-auction",
+  "version": "1.0.0",
+  "description": "A shared real-time cricket auction simulator for IPL teams.",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail \"npm run dev --workspace frontend\" \"npm run dev --workspace backend\"",
+    "build": "npm run build --workspace frontend",
+    "start": "npm run start --workspace backend",
+    "format": "prettier --write \"**/*.{js,jsx,json,css,md,html}\"",
+    "format:check": "prettier --check \"**/*.{js,jsx,json,css,md,html}\""
+  },
+  "keywords": [
+    "cricket",
+    "auction",
+    "ipl"
+  ],
+  "author": "Sanket Kulkarni",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^10.0.5",
+    "prettier": "^3.6.2"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.5",
+    "express": "^5.2.1",
+    "mysql2": "^3.24.6",
+    "pg": "^8.16.3"
+  }
+}
