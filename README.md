@@ -26,7 +26,7 @@ Open `http://localhost:5173`. The Vite development server proxies `/api` request
 
 To use durable storage locally, copy `backend/.env.example` to `backend/.env` and set one of:
 
-- `DATABASE_URL` or `POSTGRES_URL` for PostgreSQL. The Vercel Neon integration also supports its default `STORAGE_DATABASE_URL` and `STORAGE_POSTGRES_URL` names.
+- `DATABASE_URL` or `POSTGRES_URL` for PostgreSQL. If you set a custom `STORAGE` prefix when connecting Neon through Vercel, the backend also accepts `STORAGE_DATABASE_URL` and `STORAGE_POSTGRES_URL`.
 - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for Redis REST
 - `MYSQL_URL`, or `DB_HOST`, `DB_USER`, and `DB_NAME` for MySQL
 
@@ -36,7 +36,7 @@ The backend creates the required room table automatically for PostgreSQL and MyS
 
 Import this repository into Vercel with the repository root as the project root and the **Services** framework preset. The checked-in `vercel.json` builds the `frontend` and `backend` workspaces as separate services, routing `/` to the Vite app and `/api/*` to Express on the same public domain.
 
-Vercel services do not share in-memory state across instances, so connect Neon Postgres (or another supported durable store) to the backend service before using the deployed app. The backend accepts `DATABASE_URL`, `POSTGRES_URL`, `STORAGE_DATABASE_URL`, or `STORAGE_POSTGRES_URL` for PostgreSQL, or the Upstash Redis REST variables above. Without a database, the app reports that storage is not configured instead of creating rooms that disappear between requests.
+Vercel services do not share in-memory state across instances, so connect Neon Postgres (or another supported durable store) to the backend service before using the deployed app. The backend accepts `DATABASE_URL` or `POSTGRES_URL` for PostgreSQL, and also accepts the `STORAGE_DATABASE_URL` or `STORAGE_POSTGRES_URL` names if you configure Neon with a `STORAGE` prefix. It also accepts the Upstash Redis REST variables above. Without a database, the app reports that storage is not configured instead of creating rooms that disappear between requests.
 
 ## Auction rules
 
