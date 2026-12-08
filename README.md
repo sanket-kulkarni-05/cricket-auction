@@ -34,9 +34,9 @@ The backend creates the required room table automatically for PostgreSQL and MyS
 
 ## Deploy to Vercel
 
-Import this repository into Vercel with the repository root as the project root. The checked-in `vercel.json` builds the Vite app and routes `/api/*` requests to the Express function.
+Import this repository into Vercel with the repository root as the project root and the **Services** framework preset. The checked-in `vercel.json` builds the `frontend` and `backend` workspaces as separate services, routing `/` to the Vite app and `/api/*` to Express on the same public domain.
 
-Vercel functions do not share in-memory state across instances, so configure durable storage before using the deployed app. Add either a PostgreSQL connection variable (`DATABASE_URL` or `POSTGRES_URL`) or the Upstash Redis REST variables above in the Vercel project settings, then redeploy. Without a database, the app will report that storage is not configured instead of creating rooms that disappear between requests.
+Vercel services do not share in-memory state across instances, so connect Neon Postgres (or another supported durable store) to the backend service before using the deployed app. The backend accepts `DATABASE_URL` or `POSTGRES_URL` for PostgreSQL, or the Upstash Redis REST variables above. Without a database, the app reports that storage is not configured instead of creating rooms that disappear between requests.
 
 ## Auction rules
 
